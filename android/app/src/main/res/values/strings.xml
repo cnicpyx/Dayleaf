@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">页间</string>
+    <string name="widget_name">页间待办</string>
+    <string name="widget_description">从主屏查看星标和即将到期的待办</string>
+    <string name="widget_empty">暂无待办，轻点添加</string>
+    <string name="widget_count">剩余 %1$d 项</string>
+    <string name="widget_soon">今天</string>
+    <string name="widget_late">逾期</string>
+    <string name="widget_tomorrow">明天</string>
+    <string name="picker_failed">未找到可用的文件选择器</string>
+    <string name="outdated_webview">请更新 Android 系统 WebView 或 Chrome，然后重新打开页间。</string>
+</resources>

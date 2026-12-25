@@ -1,0 +1,46 @@
+name: DayleafWidget
+options:
+  xcodeVersion: "15.0"
+  projectFormat: xcode15_0
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: zh-Hans
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    DAYLEAF_GROUP: "$(DEVELOPMENT_TEAM).app.dayleaf.widget"
+targets:
+  DayleafCompanion:
+    platform: macOS
+    type: application
+    sources: [Shared, Companion]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.dayleaf.companion
+        INFOPLIST_FILE: Companion/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Companion/Companion.entitlements
+        ENABLE_APP_SANDBOX: NO
+    dependencies:
+      - target: DayleafExtension
+        embed: true
+  DayleafExtension:
+    platform: macOS
+    type: app-extension
+    sources: [Shared, Widget]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.dayleaf.companion.extension
+        INFOPLIST_FILE: Widget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Widget/Widget.entitlements
+        ENABLE_APP_SANDBOX: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+schemes:
+  DayleafCompanion:
+    build:
+      targets:
+        DayleafCompanion: all

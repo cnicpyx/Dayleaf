@@ -1,0 +1,25 @@
+<resources>
+    <color name="paper">#FBFAF7</color>
+    <color name="leaf">#246049</color>
+    <color name="ink">#273A31</color>
+    <color name="late">#AE4A2A</color>
+    <style name="DayleafBase" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:statusBarColor">@color/paper</item>
+        <item name="android:navigationBarColor">@color/ink</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">@color/leaf</item>
+    </style>
+    <style name="Dayleaf" parent="DayleafBase" />
+    <style name="TaskRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:textColor">@color/ink</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:visibility">gone</item>
+    </style>
+</resources>

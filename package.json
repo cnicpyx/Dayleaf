@@ -1,0 +1,97 @@
+{
+  "name": "dayleaf-todo",
+  "productName": "Dayleaf",
+  "version": "1.0.0",
+  "description": "页间 · 本地优先的清单与 Markdown 笔记",
+  "author": "Dayleaf",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "out/main.cjs",
+  "bin": {
+    "dayleaf": "out/dayleaf.cjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "check": "tsc --noEmit",
+    "build": "npm run check && npm run web && npm run node",
+    "web": "vite build",
+    "node": "node scripts/build.mjs",
+    "test": "vitest run",
+    "cli": "node out/dayleaf.cjs",
+    "start": "electron .",
+    "package": "npm run build && electron-builder",
+    "e2e": "node scripts/smoke.mjs"
+  },
+  "build": {
+    "appId": "app.dayleaf.todo",
+    "artifactName": "Dayleaf-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "out/main.cjs",
+      "out/preload.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "LICENSE",
+        "to": "LICENSE-Dayleaf.txt"
+      },
+      {
+        "from": "out/dayleaf.cjs",
+        "to": "dayleaf.cjs"
+      }
+    ],
+    "mac": {
+      "extraResources": [
+        {
+          "from": "scripts/dayleaf",
+          "to": "dayleaf"
+        }
+      ],
+      "target": [
+        "zip"
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "artifactName": "Dayleaf-${version}-windows-${arch}.${ext}",
+      "extraResources": [
+        {
+          "from": "scripts/dayleaf.cmd",
+          "to": "dayleaf.cmd"
+        }
+      ],
+      "target": [
+        "zip"
+      ],
+      "signExecutable": false
+    },
+    "npmRebuild": false
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "electron": "^41.0.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.27.2",
+    "lucide-react": "^0.577.0",
+    "playwright": "1.56.1",
+    "prettier": "^3.6.2",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.4",
+    "vitest": "^4.0.15",
+    "zod": "^4.2.1"
+  }
+}

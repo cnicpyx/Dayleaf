@@ -1,0 +1,10 @@
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
+android/gradlew text eol=lf
+scripts/dayleaf text eol=lf
+*.png binary
+*.icns binary
+*.ico binary
+*.jar binary
